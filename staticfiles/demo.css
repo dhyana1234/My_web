@@ -1,0 +1,35 @@
+body {
+        min-height: 679px;
+        display: flex;
+    }
+
+    .sidebar {
+        width: 230px;
+        background-color: #308E87;
+        color: rgb(255, 255, 255);
+        flex-shrink: 0;
+    }
+
+    .sidebar a {
+        color: white;
+        text-decoration: none;
+    }
+
+    .sidebar a:hover {
+        background-color: #4b3bdc;
+    }
+
+    .main {
+        flex-grow: 1;
+        padding: 20px;
+        background-color: #ffffff;
+    }
+
+     .login-box{
+        max-width: 400px;
+    }
+    @media(max-width:575px){
+        body{
+            margin: 10px !important;
+        }
+    }

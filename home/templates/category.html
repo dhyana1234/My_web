@@ -1,0 +1,122 @@
+{% extends 'master.html' %}
+{% block start %}
+
+<div class="main">
+    <h2 class="text-center mb-5" style="color: #308E87;"> CATEGORY</h2>
+    <div class="container">
+        <a href="{% url 'cat_view' %}" class="btn btn-primary  mb-3" style=" color: #ffffff;">Add More</a>
+
+
+        <h2 class="text-center">Category Table</h2>
+
+        {{category}}
+        <table class="table table-bordered mt-4">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Status</th>
+                    <th>Sequence No</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category in queryset %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+
+                    <td>{{category.CtmName }} </td>
+                    <td>{{category.CtmSlug }}</td>
+                    <td>{{category.CtmStatus }}</td>
+                    <td>{{category.CtmSeqno }}</td>
+                    <td>
+                        <a onclick="return confirm('Are you sure to delete this record?')"
+                            href="/manage/edit/{{category.id}}" class="btn btn-success" style="width: 70px;">Edit</a>
+                    </td>
+                    <td> <a href="/manage/category/delete/{{category.id}}" class="btn btn-danger"
+                            style="width: 70px;">Delete</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- <div class="table-responsive">
+                    <table class="table table-bordered  table-hover text-center" style="border: #308E87;">
+
+                        <tr class="">
+                            <th class="">No </th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Action</th>
+
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>Python</td>
+                            <td>On</td>
+                            <td>
+                                <a href="{% url 'cat_view' %}" class="btn btn-success" style="width: 70px;">Edit</a>
+                                <a href="#" class="btn btn-danger" style="width: 70px;">Delete</a>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>Java</td>
+                            <td>On</td>
+                            <td>
+                                <a href="{% url 'cat_view' %}" class="btn btn-success" style="width: 70px;">Edit</a>
+                                <a href="#" class="btn btn-danger" style="width: 70px;">Delete</a>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>UI/UX</td>
+                            <td>On</td>
+                            <td>
+                                <a href="{% url 'cat_view' %}" class="btn btn-success" style="width: 70px;">Edit</a>
+                                <a href="#" class="btn btn-danger" style="width: 70px;">Delete</a>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>4</td>
+                            <td>C++</td>
+                            <td>On</td>
+                            <td>
+                                <a href="{% url 'cat_view' %}" class="btn btn-success" style="width: 70px;">Edit</a>
+                                <a href="#" class="btn btn-danger" style="width: 70px;">Delete</a>
+
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>5</td>
+                            <td>PHP</td>
+                            <td>On</td>
+                            <td>
+                                <a href="{% url 'cat_view' %}" class="btn btn-success" style="width: 70px;">Edit</a>
+                                <a href="#" class="btn btn-danger" style="width: 70px;">Delete</a>
+
+                            </td>
+                        </tr>
+                    </table> -->
+    </div>
+
+</div>
+</div>
+{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+
+</body>
+
+
+
+</html>

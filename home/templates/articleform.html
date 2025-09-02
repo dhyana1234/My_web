@@ -1,0 +1,90 @@
+{% extends 'master.html' %}
+{% load static %}
+{% block start %}
+
+
+<div class="main">
+    <h2 class="text-center mt-4" style="color: #308E87; text-decoration-line: underline;">Article Views</h2>
+    <div class="container">
+        <!-- <div class="row"> -->
+        <form class="form bg- row shadow mt-5 p-4 mx-auto w-75" method="post" enctype="multipart/form-data"
+            style="background-color: #ffffff;  color: #308E87; font-weight: 600; font-size: 17px; width: 900px;">
+            {% csrf_token %}
+            <h3 class="text-center mb-4 text-secondary">Edit Your Data</h3>
+
+            <div>
+                <label for="" class="mb-2">Category :</label>
+                <select name="artCat" id="" class="form-select mb-4 form-control">
+                    <option selected>Open this select menu</option>
+                    {% for i in records %}
+                    <option value="{{i.id}}">{{i.CtmName}}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="name form-group mb-4 ">
+                <label class="">Price :</label>
+                <input type="text" name="artTitle" class="form-control mt-2">
+            </div>
+
+
+            <div class=" mb-4">
+                <label for="">Description :</label>
+                <textarea name="artDesc" id="content" class="form-control mt-2" rows="4"></textarea>
+            </div>
+
+
+            <div class="name form-group mb-4  ">
+                <label class="">Image :</label>
+                <input type="file" name="artImg" class="form-control mt-2">
+            </div>
+
+            <div class="name form-group ">
+                <label class="mb-2">Status :</label>
+                <div class="d-flex status-group">
+                    <select name="status" id="">
+                        <option value="True" >Active</option>
+                        <option value="False">Deactive</option>
+                    </select>
+                </div>
+
+            </div>
+            <div class="text-end ">
+                <button type="submit" class="btn btn-success px-4  mt-4 ">Submit Data</button>
+                <a href="" class="btn btn-danger mt-4 px-5 ">Delete</a>
+            </div>
+
+            <!-- <div class="d-flex">
+                <div class="form-check form-check-inline">
+                    <input type="radio" name="status" class="form-check-input">
+                    <label for="" class="form-check-label">On</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" name="status" class="form-check-input">
+                    <label for="" class="form-check-label">Off</label> -->
+                </div>
+            
+
+
+
+
+
+
+
+            
+        </form>
+        </div>
+        <!-- </div> -->
+    </div>
+
+    <script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+    <script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+    <script>
+        CKEDITOR.replace('content')
+    </script>
+
+
+</div>
+
+
+{% endblock %}

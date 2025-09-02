@@ -1,0 +1,54 @@
+{% extends 'master.html' %}
+{% block start %}
+
+<div class="main">
+    <h2 class="text-center mt-4" style="color: #308E87; text-decoration-line: underline;">Article Table</h2>
+
+    <div class="container">
+        <a href="/manage/articles/create/" class="btn btn-primary  m" style=" color: #ffffff;">Add More</a>
+
+        <div class="table-responsive mt-4 ">
+            <table class="table table-bordered  table-hover text-center " style="border: #308E87;">
+
+                <tr class="">
+                    <th>No </th>
+                    <th>Category</th>
+                    <th>Title</th>
+                    <th>description</th>
+                    <th>image</th>
+                    <th>Status</th>
+                    <th>Action</th>
+
+                </tr>
+                {% for article in articles %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{article.artCat.CtmName }} </td>
+                    <td>{{article.artTitle }}</td>
+                    <td>{{article.artDesc }}</td>
+
+                    <td>
+                        <img src="/media/{{article.artImg }}" width="100px" alt="">
+                    </td>
+                    <td>{{article.artStatus }}</td>
+
+                    <td><a href="/manage/artedit/{{article.id}}" class="btn btn-success">Edit</a>
+
+                       <a href="/manage/articlelist/delete/{{article.id}}" class="btn btn-danger"
+                            style="width: 70px;">Delete</a></td>
+
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    {% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</div>
+</body>
+
+</html>

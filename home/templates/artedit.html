@@ -1,0 +1,64 @@
+{% extends 'master.html' %}
+{% block start %}
+<form class="main mt-5" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="container">
+        <!-- <div class="row"> -->
+        <div class="form row shadow p-4 mx-auto"
+            style="background-color: #ffffff;  color: #308E87; font-weight: 600; font-size: 17px; width: 900px;">
+
+            <input type="hidden" name="id" value="{{data.id}}">
+            <div>
+                <label for="" class="mb-2">Category :</label>
+                <select  name="cate" id="cate" value="" class="form-select mb-4 form-control">
+                    <option value="">-select category--</option>
+                    {% for i in records %}
+                    <option value="{{i.id}}" {% if i.id == data.artCat.id  %}selected{% endif %}>{{i.CtmName}}</option>
+                    {% endfor %}
+                    
+
+                </select>
+            </div>
+            <div class="name form-group mb-4 ">
+                <label class="">Title :</label>
+                <input type="text" name="title" value="{{data.artTitle}}" class="form-control mt-2">
+            </div>
+
+
+            <div class=" mb-4">
+                <label for="">Description :</label>
+                <textarea name="desc" id="content" value="" class="form-control mt-2"
+                    rows="4">{{data.artDesc}}</textarea>
+            </div>
+
+
+            <div class="name form-group mb-4  ">
+                <label class="">Image :</label>
+                <input type="file" name="artImg" value="{{data.artImg}}" class="form-control mt-2">
+            </div>
+            <div class="name form-group ">
+                <label class="mb-2" name="status">Status :</label>
+
+            </div>
+            <div class="name form-group ">
+                <label class="mb-2">Status :</label>
+                <div class="d-flex status-group">
+                    <select name="status" id="">
+                        <option value="True" {% if data.artStatus %} selected {% endif %} >Active</option>
+                        <option value="False" {% if data.artStatus %} selected {% endif %}>Deactive</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+
+            <p class="text-danger">{{errorMsg}}</p>
+            <button class="btn btn-primary" type="submit">Update</button>
+        </div>
+        <!-- </div> -->
+    </div>
+
+
+</form>
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends 'webmaster.html' %}
+{% block start %}
+
+
+
+
+
+
+
+<h1 class="text-center
+    mt-5" style="color: #C5A26C;">View By Category</h1>
+
+<ul class="mt-5 nav nav-tabs d-flex align-items-center justify-content-center" style="background-color: #D9C5A4;" id="myTab" role="tablist">
+    {% for category in queryset %}
+    <li class="nav-item" role="presentation">
+        <button class="p-2 nav-link {% if forloop.first %}active{% endif %}" style="color: #000000;"
+                id="{{ category.CtmName }}-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#{{ category.CtmName }}"
+                type="button"
+                role="tab"
+                aria-controls="{{ category.CtmName }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+            {{ category.CtmName }}
+        </button>
+    </li>
+    {% endfor %}
+</ul>
+
+
+
+
+<div class="container mb-5 p-5 shadow ">
+
+<div class="tab-content mt-4 mb-4" id="myTabContent">
+    {% for category in queryset %}
+    <div class="tab-pane fade {% if forloop.first %}show active{% endif %}" 
+         id="{{ category.CtmName }}" 
+         role="tabpanel" 
+         aria-labelledby="{{ category.CtmName }}-tab">
+        
+        <div class="row g-4">
+            {% for q in dynemic %}
+                {% if q.artCat.CtmName == category.CtmName %}
+                <div class="col-md-4">
+                    <div class="card" style="border: 1px solid #e3b774; width: 300px; height: 500px;">
+                        <b class="" style="color: #c5a16ce1;"> {{q.artCat.CtmName}}</b>
+                        <img src="{{ q.artImg.url }}" width="100%" height="300px" class="card-img-top" alt="Image">
+                        <div class="card-body">
+                            <p class="card-text text-success text-bg-light">{{q.artTitle}} $</p>
+                            <!-- <p class="text-secondary">{{q.artDesc}}</p> -->
+                            <div class="d-flex justify-content-between">
+                                <h5 class="card-title">{{ q.CtmName }}</h5>
+
+
+                                
+                            <a href="/product/{{q.id}}" class="btn"
+                               style="background-color: #D9C5A4; color: white;">
+                                Explore <i class="fa-solid fa-angle-right"></i>
+                            </a>
+
+                            
+                             
+
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+
+
+
+        <!-- <div class="col-md-4">
+            <div class="card " style="width:300px; border: 1px solid #C5A26C;">
+                <img src="https://truediamond.in/cdn/shop/products/YG1-362002.png?v=1708385988" width="200px"
+                    height="300px" class="card-img-top" alt="Image 1">
+                <div class="card-body">
+                    <div class="d-flex " style="gap: 130px;">
+                        <h5 class="card-title">Ring</h5>
+                        <a href="/ring/" class="btn"
+                            style="background-color: #D9C5A4; color: rgb(255, 255, 255);">Explore <i
+                                class="fa-solid fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+
+        <!-- <div class="col-md-4">
+            <div class="card " style="width:300px; border: 1px solid #C5A26C;">
+                <img src="https://5.imimg.com/data5/SELLER/Default/2023/2/JN/TU/WY/181364419/beaded-diamond-earring-500x500.jpg"
+                    width="200px" height="300px" class="card-img-top" alt="Image 1">
+                <div class="card-body">
+                    <div class="d-flex " style="gap: 110px;">
+                        <h5 class="card-title">Earings</h5>
+                        <a href="/earings/" class="btn"
+                            style="background-color: #D9C5A4; color: rgb(255, 255, 255);">Explore <i
+                                class="fa-solid fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="container mb-5 p-5 shadow ">
+    <div class="row g-5">
+        <div class="col-md-4">
+            <div class="card " style="width:300px; border: 1px solid #C5A26C;">
+                <img src="https://manubhai.in/SocialMedia/post_artworks/KF09514.jpg" width="200px" class="card-img-top"
+                    alt="Image 1">
+                <div class="card-body">
+                    <div class="d-flex " style="gap: 90px;">
+                        <h5 class="card-title">Bracelates</h5>
+                        <a href="/bracelate/" class="btn"
+                            style="background-color: #D9C5A4; color: rgb(255, 255, 255);">Explore <i
+                                class="fa-solid fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+ -->
+
+<!-- 
+        <div class="col-md-4">
+            <div class="card " style="width:300px; border: 1px solid #C5A26C;">
+                <img src="https://bronzajewels.com/cdn/shop/files/IMG_8575.jpg?v=1727331336&width=1024" width="200px"
+                    height="300px" class="card-img-top" alt="Image 1">
+                <div class="card-body">
+                    <div class="d-flex " style="gap: 100px;">
+                        <h5 class="card-title">Pandents</h5>
+                        <a href="/manage/pandent/" class="btn"
+                            style="background-color: #D9C5A4; color: rgb(255, 255, 255);">Explore <i
+                                class="fa-solid fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="card " style="width:300px; border: 1px solid #C5A26C;">
+                <img src="https://www.jewelpalace.in/cdn/shop/products/JH4245.jpg?v=1698478920" width="200px"
+                    height="300px" class="card-img-top" alt="Image 1">
+                <div class="card-body">
+                    <div class="d-flex " style="gap: 90px;">
+                        <h5 class="card-title">Bangles</h5>
+                        <a href="myweb_bangles.html" class="btn"
+                            style="background-color: #D9C5A4; color: rgb(255, 255, 255);">Explore <i
+                                class="fa-solid fa-angle-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div> -->
+
+
+{% endblock %}
